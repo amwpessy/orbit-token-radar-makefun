@@ -177,3 +177,37 @@ test('dashboard data is a single offline script with matching board figures', ()
   assert.equal(parsed.rows[0].implied_value_usd, board[0]?.implied_value_usd);
   assert.deepEqual(parsed.rows[0].farm_steps, board[0]?.farm_steps);
 });
+
+test('early discovery selection never replaces the complete watchlist', () => {
+  const core = protocol('core', { tvl_usd: 80_000_000 });
+  const early = Array.from({ length: 200 }, (_, i) =>
+    protocol(`early-${i}`, { tvl_usd: 20_000_000 - i * 1000 }),
+  );
+  const data = snapshot([core, ...early], ['core']);
+  const { board, radar } = buildRadar(data);
+  assert.equal(board.length, 161);
+  assert.ok(board.some((r) => r.slug === 'core'));
+  assert.equal(radar.early_size, 160);
+  assert.ok(!board.some((r) => r.slug === 'early-199'));
+});
+
+test('older age increases maturity without reversing the TVL signal', () => {
+  const peer = { multiple: 0.4, count: 5 };
+  const young = impliedValue(protocol('young', { listed_at: '2026-10-14' }), '2026-11-14', MODEL, peer);
+  const old = impliedValue(protocol('old', { listed_at: '2023-01-01' }), '2026-11-14', MODEL, peer);
+  assert.ok(old.maturityMult > young.maturityMult);
+  assert.ok(old.implied > young.implied);
+  assert.ok(old.maturityMult <= 1);
+  assert.ok(young.maturityMult >= MODEL.maturity_floor);
+});
+
+test('invalid farm plans are refused before a dossier is built', () => {
+  const data = snapshot([protocol('core')], ['core']);
+  const [row] = buildBoard(data);
+  assert.ok(row);
+  assert.equal(boardIssue([row], data), null);
+  const empty = { ...row, farm_steps: [] };
+  assert.match(boardIssue([empty], data) ?? '', /farm steps/);
+  const tooShort = { ...row, farm_steps: ['tiny', ...row.farm_steps.slice(1)] };
+  assert.match(boardIssue([tooShort], data) ?? '', /farm step of/);
+});
