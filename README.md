@@ -12,6 +12,8 @@ MAKEFUN_OUTPUT_DIR=out node main.ts --input /path/to/kit/input/snapshot.json
 
 The entry writes `board.json`, `data.js`, an offline `dashboard/`, three screenshots, and `dossier.json` under `out/`. Open `out/dashboard/index.html` in a browser to inspect the board. It uses only local files.
 
+Run the focused model checks with `node --test tests/model.test.ts`. They cover snapshot validation, peer shrinkage, ranking, token exclusion, farm step bounds, and board to dashboard consistency.
+
 ## Model
 
 The board uses the sealed snapshot only. It excludes protocols with a recorded live token, includes the complete 40 name watchlist, and adds early candidates below the $50M TVL floor. It estimates a value scenario from tokenized peer market cap to TVL multiples, TVL size, seven day change, and protocol age. A range around each estimate shows uncertainty. Click a row to see the inputs, an independent browser recomputation, and a protocol specific farm plan.
