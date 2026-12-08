@@ -1,5 +1,9 @@
 # ORBIT / Token Radar
 
+[![make.fun Token Radar](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![make.fun rank](https://make.fun/badge/token-radar-01/amwpessy/orbit-token-radar-makefun/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![make.fun reward](https://make.fun/badge/token-radar-01/amwpessy/orbit-token-radar-makefun/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 An offline token launch radar built for the [make.fun Token Radar bounty](https://make.fun/bounty/token-radar-01). It ranks candidate protocols from the sealed DefiLlama snapshot, explains peer informed valuation scenarios, and gives each candidate a cost and time bounded research plan. No token launch or reward is promised.
 
 ## Run
